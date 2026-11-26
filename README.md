@@ -1,6 +1,23 @@
 # Contagem e classificação de moedas com OpenCV e ResNet18
 
-Projeto acadêmico em preparação para portfólio. Este repositório reúne o código existente e os materiais relacionados para continuar o desenvolvimento em outra máquina.
+Projeto acadêmico desenvolvido em 2025 e retomado em novembro de 2026. O repositório reúne a demo de contagem clássica com OpenCV, o código de classificação com ResNet18 e os materiais do trabalho original.
+
+## Demo de contagem com OpenCV
+
+Com o ambiente virtual ativado, rode na raiz do repositório.
+
+```bash
+python -m pip install opencv-python numpy
+python referencias/contagem_classica.py exemplos/moedas10.jpg --saida moedas10-anotada.png --mascara moedas10-mascara.png
+```
+
+O script imprime a contagem estimada e salva a foto com os contornos aceitos. A opção `--mascara` também salva a imagem binária usada para encontrar os contornos.
+
+### O caso da sombra na borda
+
+Na foto há **duas moedas**. Com o filtro original por área mínima, a contagem foi **3**. Na máscara, a sombra à direita apareceu como uma terceira região branca, grande o suficiente para passar pelo filtro. Essa detecção indevida é um **falso positivo**. [Foto do teste](exemplos/moedas10.jpg)
+
+A versão da demo descarta contornos que tocam as bordas da foto. Isso remove a sombra, que tocava as bordas direita e inferior, e a contagem cai de **3 para 2** nessa imagem. A mesma regra pode descartar uma moeda que toque a borda, então funciona melhor com as moedas inteiras e afastadas dos limites da foto.
 
 ## Meus objetivos e forma de estudo
 
@@ -25,7 +42,7 @@ A localização das moedas é feita pelo OpenCV. A CNN classifica cada recorte e
 
 ## Estado atual
 
-- Os scripts foram preservados sem alterações funcionais.
+- A demo clássica aceita o caminho da foto, salva a imagem anotada e aplica um filtro de contornos na borda.
 - A CNN utiliza uma ResNet18 pré-treinada e adapta a camada final para classificar moedas. A localização e contagem usam segmentação e contornos do OpenCV.
 - O treinamento completo não foi executado nem validado durante a organização deste repositório. Não há métricas verificadas ou checkpoint PyTorch incluído.
 - As imagens em `exemplos/` são exemplos de cenas, não um conjunto de classificação separado em treino, validação e teste.
@@ -40,7 +57,7 @@ A localização das moedas é feita pelo OpenCV. A CNN classifica cada recorte e
 | `referencias/contagem_classica.py` | Contagem por limiarização de Otsu, morfologia e contornos |
 | `referencias/contagem_objetos_yolov8.py` | Alternativa com YOLOv8; o exemplo usa pesos genéricos, sem ajuste para moedas |
 | `referencias/keras/` | Modelo Keras encontrado e rótulos de 1 real, 50 centavos e 25 centavos; material separado, não compatível diretamente com a CNN PyTorch |
-| `referencias/documentos/` | Apresentação e relatório comparativo de 2025; evidências históricas a conferir, não métricas reproduzidas nesta retomada |
+| `referencias/documentos/` | [Relatório comparativo original do trabalho de 2025](referencias/documentos/relatorio_comparativo_2025.pdf) e [apresentação da segunda etapa](referencias/documentos/apresentacao_etapa2_2025.pdf). Os números da época ainda precisam ser reproduzidos. |
 | `exemplos/` | Fotografias relacionadas ao projeto original de contagem |
 | `CONTINUAR.md` | Contexto e próximas tarefas |
 
@@ -58,23 +75,17 @@ O conjunto ampliado da mesma fonte inclui as imagens de classificação; é nece
 
 ## Continuar em outra máquina
 
-É necessário acesso à conta autorizada para este repositório privado.
-
-```bash
-git clone https://github.com/lipe-s-m/estudos-ml-moedas.git
-cd estudos-ml-moedas
-python -m venv .venv
-```
-
-Ative o ambiente:
+Depois de clonar o repositório, abra a pasta do projeto e crie e ative um ambiente virtual.
 
 ```powershell
 # Windows / PowerShell
+py -m venv .venv
 .venv\Scripts\Activate.ps1
 ```
 
 ```bash
 # Linux / macOS
+python3 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -99,7 +110,7 @@ Depois das verificações descritas em `CONTINUAR.md`:
 python sistema_cnn_moedas_etapa21.py
 ```
 
-O script pode baixar os pesos iniciais da ResNet18. Os exemplos de inferência são impressos ao final; a contagem de uma cena não é executada automaticamente pelo fluxo principal. Os scripts em `referencias/` usam caminhos relativos que devem ser adaptados para `exemplos/`.
+O script pode baixar os pesos iniciais da ResNet18. Os exemplos de inferência são impressos ao final; a contagem de uma cena não é executada automaticamente pelo fluxo principal. Os demais scripts em `referencias/` podem exigir ajuste dos caminhos de entrada.
 
 ## Dados e resultados
 
