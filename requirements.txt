@@ -1,0 +1,10 @@
+# Dependências iniciais do script CNN; ambiente ainda não validado.
+torch
+torchvision
+opencv-python
+numpy
+matplotlib
+tqdm
+scikit-learn
+seaborn
+Pillow

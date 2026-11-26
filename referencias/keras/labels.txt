@@ -1,0 +1,3 @@
+0 1-real
+1 50-centavos
+2 25-centavos
